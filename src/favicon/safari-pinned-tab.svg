@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-    <mask id="m">
-        <rect width="512" height="512" rx="112" fill="#fff"/>
-        <text x="256" y="262" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI Black, Arial Black, Arial, sans-serif" font-weight="900" font-size="290" fill="#000">SK</text>
-    </mask>
-    <rect width="512" height="512" rx="112" fill="#000" mask="url(#m)"/>
-</svg>
