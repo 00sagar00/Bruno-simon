@@ -7,7 +7,7 @@ import Time from './Utils/Time.js'
 import World from './World/index.js'
 import Resources from './Resources.js'
 import Camera from './Camera.js'
-import ThreejsJourney from './ThreejsJourney.js'
+import ContactPrompt from './ContactPrompt.js'
 
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js'
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js'
@@ -37,7 +37,7 @@ export default class Application
         this.setPasses()
         this.setWorld()
         this.setTitle()
-        this.setThreejsJourney()
+        this.setContactPrompt()
     }
 
     /**
@@ -488,11 +488,11 @@ export default class Application
     }
 
     /**
-     * Set Three.js Journey
+     * Set contact prompt
      */
-    setThreejsJourney()
+    setContactPrompt()
     {
-        this.threejsJourney = new ThreejsJourney({
+        this.contactPrompt = new ContactPrompt({
             config: this.config,
             time: this.time,
             world: this.world

@@ -40,7 +40,7 @@ html
     cursor: pointer;
 }
 
-.threejs-journey
+.contact-prompt
 {
     display: none;
     flex-direction: column;
@@ -53,12 +53,12 @@ html
     user-select: none;
 }
 
-.threejs-journey.is-active
+.contact-prompt.is-active
 {
     display: flex;
 }
 
-.threejs-journey .message
+.contact-prompt .message
 {
     position: absolute;
     bottom: 0;
@@ -73,12 +73,12 @@ html
     transition: transform 0.5s cubic-bezier(0.5, 0, 0.25, 1), opacity 0.5s 0.2s cubic-bezier(0.5, 0, 0.25, 1);
 }
 
-.threejs-journey .message.is-visible
+.contact-prompt .message.is-visible
 {
     opacity: 1;
 }
 
-.threejs-journey .boy
+.contact-prompt .boy
 {
     position: absolute;
     bottom: 100%;
@@ -89,7 +89,7 @@ html
     pointer-events: none;
 }
 
-.threejs-journey .boy .variant
+.contact-prompt .boy .variant
 {
     position: absolute;
     top: 0;
@@ -100,38 +100,38 @@ html
     transition: transform 0.15s ease-in;
 }
 
-.threejs-journey .boy .variant.is-yay
+.contact-prompt .boy .variant.is-yay
 {
     background: url('../images/boyYay.png');
 }
 
-.threejs-journey .boy .variant.is-shrugging
+.contact-prompt .boy .variant.is-shrugging
 {
     background: url('../images/boyShrugging.png');
 }
 
-.threejs-journey.is-hover-yes .boy .variant.is-yay
+.contact-prompt.is-hover-yes .boy .variant.is-yay
 {
     transform: translateY(0);
     transition-delay: 0.1s;
     transition-timing-function: ease-out;
 }
 
-.threejs-journey.is-hover-no .boy .variant.is-shrugging
+.contact-prompt.is-hover-no .boy .variant.is-shrugging
 {
     transform: translateY(0);
     transition-delay: 0.1s;
     transition-timing-function: ease-out;
 }
 
-.threejs-journey.is-hover-none .boy .variant.is-hi
+.contact-prompt.is-hover-none .boy .variant.is-hi
 {
     transform: translateY(0);
     transition-delay: 0.1s;
     transition-timing-function: ease-out;
 }
 
-.threejs-journey .boy .is-hi .body
+.contact-prompt .boy .is-hi .body
 {
     position: absolute;
     top: 0;
@@ -141,7 +141,7 @@ html
     background: url('../images/boyHiBody.png');
 }
 
-.threejs-journey .boy .is-hi .arm
+.contact-prompt .boy .is-hi .arm
 {
     position: absolute;
     bottom: 0;
@@ -166,7 +166,7 @@ html
     100% { transform: rotate(0deg); }
 }
 
-.threejs-journey .message .bubble
+.contact-prompt .message .bubble
 {
     position: relative;
     padding: 20px 30px;
@@ -175,7 +175,7 @@ html
     background: linear-gradient(#fdb572ab, #fdb5721a);
 }
 
-.threejs-journey .message .tip
+.contact-prompt .message .tip
 {
     position: absolute;
     width: 12px;
@@ -185,13 +185,13 @@ html
     background: url('../images/bubbleTip.svg');
 }
 
-.threejs-journey .message.is-answers
+.contact-prompt .message.is-answers
 {
     display: flex;
     justify-content: flex-end;
 }
 
-.threejs-journey .message .answer
+.contact-prompt .message .answer
 {
     position: relative;
     display: flex;
@@ -204,7 +204,7 @@ html
     overflow: hidden;
 }
 
-.threejs-journey .message .answer .background
+.contact-prompt .message .answer .background
 {
     position: absolute;
     top: 0;
@@ -214,7 +214,7 @@ html
     border-radius: 8px;
 }
 
-.threejs-journey .message .answer .hover
+.contact-prompt .message .answer .hover
 {
     position: absolute;
     top: 0;
@@ -228,40 +228,40 @@ html
     will-change: transform;
 }
 
-.threejs-journey .message .answer:hover .hover
+.contact-prompt .message .answer:hover .hover
 {
     transform: scaleX(1);
 }
 
-.threejs-journey .message .answer .label
+.contact-prompt .message .answer .label
 {
     position: relative;
 }
 
-.threejs-journey .message .answer.is-no
+.contact-prompt .message .answer.is-no
 {
     color: #ffffff;
 }
 
-.threejs-journey .message .answer.is-no .background
+.contact-prompt .message .answer.is-no .background
 {
     border: 2px solid #ffffff;
     background: linear-gradient(#fdb5721a, #fdb572ab);
     color: #ffffff;
 }
 
-.threejs-journey .message .answer.is-yes
+.contact-prompt .message .answer.is-yes
 {
     color: #feae69;
 }
 
-.threejs-journey .message .answer.is-yes .background
+.contact-prompt .message .answer.is-yes .background
 {
     background: #ffffff;
     opacity: 0.75;
 }
 
-.threejs-journey .message .answer.is-no .hover
+.contact-prompt .message .answer.is-no .hover
 {
     transform-origin: 100% 0;
     opacity: 0.2;

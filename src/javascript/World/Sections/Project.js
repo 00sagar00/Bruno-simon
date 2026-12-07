@@ -23,7 +23,6 @@ export default class Project
         this.imageSources = _options.imageSources
         this.floorTexture = _options.floorTexture
         this.link = _options.link
-        this.distinctions = _options.distinctions
 
         // Set up
         this.container = new THREE.Object3D()
@@ -74,23 +73,32 @@ export default class Project
                 mass: 0
             })
 
-            // Image load
-            const image = new Image()
-            image.addEventListener('load', () =>
+            // Image load (URL) or generated slide (canvas)
+            const showTexture = (_texture) =>
             {
-                board.texture = new THREE.Texture(image)
-                // board.texture.magFilter = THREE.NearestFilter
-                // board.texture.minFilter = THREE.LinearFilter
+                board.texture = _texture
                 board.texture.anisotropy = 4
-                // board.texture.colorSpace = THREE.SRGBColorSpace
                 board.texture.needsUpdate = true
 
                 board.planeMesh.material.uniforms.uTexture.value = board.texture
 
                 gsap.to(board.planeMesh.material.uniforms.uTextureAlpha, { value: 1, duration: 1, ease: 'power4.inOut' })
-            })
+            }
 
-            image.src = _imageSource
+            if(_imageSource instanceof HTMLCanvasElement)
+            {
+                Promise.resolve(_imageSource.ready).then(() => showTexture(new THREE.Texture(_imageSource)))
+            }
+            else
+            {
+                const image = new Image()
+                image.addEventListener('load', () =>
+                {
+                    showTexture(new THREE.Texture(image))
+                })
+
+                image.src = _imageSource
+            }
 
             // Plane
             board.planeMesh = this.meshes.boardPlane.clone()
@@ -127,8 +135,11 @@ export default class Project
 
         // Texture
         this.floor.texture = this.floorTexture
-        this.floor.texture.magFilter = THREE.NearestFilter
-        this.floor.texture.minFilter = THREE.LinearFilter
+        if(!this.floor.texture.isCanvasTexture)
+        {
+            this.floor.texture.magFilter = THREE.NearestFilter
+            this.floor.texture.minFilter = THREE.LinearFilter
+        }
 
         // Geometry
         this.floor.geometry = this.geometries.floor
@@ -140,53 +151,6 @@ export default class Project
         this.floor.mesh = new THREE.Mesh(this.floor.geometry, this.floor.material)
         this.floor.mesh.matrixAutoUpdate = false
         this.floor.container.add(this.floor.mesh)
-
-        // Distinctions
-        if(this.distinctions)
-        {
-            for(const _distinction of this.distinctions)
-            {
-                let base = null
-                let collision = null
-                let shadowSizeX = null
-                let shadowSizeY = null
-
-                switch(_distinction.type)
-                {
-                    case 'awwwards':
-                        base = this.resources.items.projectsDistinctionsAwwwardsBase.scene
-                        collision = this.resources.items.projectsDistinctionsAwwwardsCollision.scene
-                        shadowSizeX = 1.5
-                        shadowSizeY = 1.5
-                        break
-
-                    case 'fwa':
-                        base = this.resources.items.projectsDistinctionsFWABase.scene
-                        collision = this.resources.items.projectsDistinctionsFWACollision.scene
-                        shadowSizeX = 2
-                        shadowSizeY = 1
-                        break
-
-                    case 'cssda':
-                        base = this.resources.items.projectsDistinctionsCSSDABase.scene
-                        collision = this.resources.items.projectsDistinctionsCSSDACollision.scene
-                        shadowSizeX = 1.2
-                        shadowSizeY = 1.2
-                        break
-                }
-
-                this.objects.add({
-                    base: base,
-                    collision: collision,
-                    offset: new THREE.Vector3(this.x + this.floor.x + _distinction.x, this.y + this.floor.y + _distinction.y, 0),
-                    rotation: new THREE.Euler(0, 0, 0),
-                    duplicated: true,
-                    shadow: { sizeX: shadowSizeX, sizeY: shadowSizeY, offsetZ: - 0.1, alpha: 0.5 },
-                    mass: 1.5,
-                    soundName: 'woodHit'
-                })
-            }
-        }
 
         // Area
         this.floor.area = this.areas.add({

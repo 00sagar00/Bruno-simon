@@ -1,6 +1,7 @@
 MIT License
 
-Copyright (c) 2019 Bruno SIMON
+Copyright (c) 2026 Sagar Koirala
+Copyright (c) 2019 Bruno SIMON (original folio-2019 code)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

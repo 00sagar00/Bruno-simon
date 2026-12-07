@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import Application from './javascript/Application.js'
 import applyBrandMeta from './javascript/config/applyBrandMeta.js'
+import brand from './javascript/config/brand.js'
 
 export default function App()
 {
@@ -35,7 +36,7 @@ export default function App()
         <>
             <canvas ref={canvasRef} className="canvas js-canvas"></canvas>
 
-            <div className="threejs-journey is-hover-none js-threejs-journey">
+            <div className="contact-prompt is-hover-none js-contact-prompt">
                 <div className="message js-message">
                     <div className="boy">
                         <div className="variant is-hi">
@@ -52,7 +53,7 @@ export default function App()
                 </div>
                 <div className="message js-message">
                     <div className="bubble">
-                        <div className="text">Would you like to learn how to create cool websites like this?</div>
+                        <div className="text">Want to work together or just say hi? Feel free to contact me!</div>
                         <div className="tip"></div>
                     </div>
                 </div>
@@ -62,10 +63,10 @@ export default function App()
                         <span className="hover"></span>
                         <span className="label">Nah, I'm good</span>
                     </a>
-                    <a href="https://threejs-journey.com?c=p1" target="_blank" rel="noopener" className="answer is-yes js-yes">
+                    <a href={brand.social.email} className="answer is-yes js-yes">
                         <span className="background"></span>
                         <span className="hover"></span>
-                        <span className="label">Yes, teach me!</span>
+                        <span className="label">Contact me</span>
                     </a>
                 </div>
                 <div className="message js-message">

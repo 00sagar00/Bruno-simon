@@ -2,7 +2,7 @@ import * as THREE from 'three'
 import gsap from 'gsap'
 import brand from './config/brand.js'
 
-export default class ThreejsJourney
+export default class ContactPrompt
 {
     constructor(_options)
     {
@@ -12,18 +12,18 @@ export default class ThreejsJourney
         this.world = _options.world
 
         // Setup
-        this.$container = document.querySelector('.js-threejs-journey')
+        this.$container = document.querySelector('.js-contact-prompt')
         this.$messages = [...this.$container.querySelectorAll('.js-message')]
         this.$yes = this.$container.querySelector('.js-yes')
         this.$no = this.$container.querySelector('.js-no')
         this.step = 0
         this.maxStep = this.$messages.length - 1
-        this.seenCount = window.localStorage.getItem('threejsJourneySeenCount') || 0
+        this.seenCount = window.localStorage.getItem('contactPromptSeenCount') || 0
         this.seenCount = parseInt(this.seenCount)
         this.shown = false
         this.traveledDistance = 0
         this.minTraveledDistance = (this.config.debug ? 5 : 75) * (this.seenCount + 1)
-        this.prevent = !!window.localStorage.getItem('threejsJourneyPrevent')
+        this.prevent = !!window.localStorage.getItem('contactPromptPrevent')
 
         if(this.config.debug)
             this.start()
@@ -57,7 +57,7 @@ export default class ThreejsJourney
             {
                 this.hide()
             })
-            window.localStorage.setItem('threejsJourneyPrevent', 1)
+            window.localStorage.setItem('contactPromptPrevent', 1)
         })
 
         this.$no.addEventListener('click', () =>
@@ -102,36 +102,8 @@ export default class ThreejsJourney
 
     setLog()
     {
-//         console.log(
-//             `%c 
-// ▶
-// ▶▶▶▶
-// ▶▶▶▶▶▶▶
-// ▶▶▶▶▶▶▶▶▶▶
-// ▶▶▶▶▶▶▶▶     ▶
-// ▶▶▶▶      ▶▶▶▶▶▶▶▶
-// ▶     ▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶
-//    ▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶
-//       ▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶▶      
-// ▶▶        ▶▶▶▶▶▶▶▶▶▶     ▶   ▶▶▶
-// ▶▶▶▶▶▶        ▶      ▶▶▶▶▶   ▶▶▶▶▶▶
-// ▶▶▶▶▶▶▶▶▶▶▶       ▶▶▶▶▶▶▶▶   ▶▶▶▶▶▶▶▶▶
-// ▶▶▶▶▶▶▶▶▶▶▶▶▶   ▶▶▶▶▶▶▶▶▶▶   ▶▶▶▶▶▶▶
-// ▶▶▶▶▶▶▶▶▶▶▶▶▶   ▶▶▶▶▶▶▶▶▶▶   ▶▶▶▶
-// ▶▶▶▶▶▶▶▶▶▶▶▶▶   ▶▶▶▶▶▶▶▶▶▶   ▶
-//  ▶▶▶▶▶▶▶▶▶▶▶▶   ▶▶▶▶▶▶▶▶▶▶
-//      ▶▶▶▶▶▶▶▶   ▶▶▶▶▶▶▶
-// ▶▶▶▶     ▶▶▶▶   ▶▶▶
-// ▶▶▶▶▶▶▶     ▶   
-// ▶▶▶▶▶▶▶▶▶▶
-// ▶▶▶▶▶▶▶
-// ▶▶
-//             `,
-//             'color: #705df2;'
-//         )
         console.log('%cWhat are you doing here?! you sneaky developer...', 'color: #32ffce');
-        console.log('%cDo you want to learn how this portfolio has been made?', 'color: #32ffce');
-        console.log('%cCheckout Three.js Journey 👉 https://threejs-journey.com?c=p2', 'color: #32ffce');
+        console.log(`%cWant to get in touch? 👉 ${brand.social.email.replace('mailto:', '')}`, 'color: #32ffce');
         console.log(`%c— ${brand.name}`, 'color: #777777');
     }
 
@@ -168,7 +140,7 @@ export default class ThreejsJourney
 
         this.shown = true
         
-        window.localStorage.setItem('threejsJourneySeenCount', this.seenCount + 1)
+        window.localStorage.setItem('contactPromptSeenCount', this.seenCount + 1)
     }
 
     updateMessages()
