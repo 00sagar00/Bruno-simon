@@ -14,7 +14,7 @@ export default function applyBrandMeta()
 {
     const title = `${brand.name} - ${brand.role}`
 
-    document.title = brand.name
+    document.title = brand.tabTitle || title
 
     setMeta('meta[itemprop="name"]', 'content', title)
     setMeta('meta[itemprop="image"]', 'content', brand.socialImage.og)

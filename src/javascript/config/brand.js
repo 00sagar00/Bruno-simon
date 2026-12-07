@@ -1,6 +1,8 @@
 const brand = {
     name: 'Sagar Koirala',
     role: 'AI and Web Enthusiast',
+    // Browser tab text
+    tabTitle: 'Sagar Koirala | AI and Web Enthusiast',
     // 3D text at the start of the world (defaults: name / role)
     introTitle: 'Sagar Koirala',
     introSubtitle: 'AI & Web Enthusiast',
